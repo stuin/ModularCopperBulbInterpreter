@@ -1,0 +1,38 @@
+;0o0-N0+BBB+BBSnxo-Spo0Sp0---NNNNN0N0+BBB+_
+[ns-oln0+++sBBBBBBSnnn_iSol-bbbb[@]lN0:s:+++BBa[S---Sobbbo0+:s:++BBa[S---Sobbbo:S+S:#]#]:l:Nl-s[NBBBn-]l
+Np;pN-:s:[npN0+#]N-#@]@
+
+
+0+BBB[S0NS-] 0o0- N0+BBB+BB Snxo-Sp o0Sp | 0x8 *11111111 i_
+0--- NNNNN0 N0+BBB+ | 10111111 i_ 0 0 0 0 *10010000
+[ns-ol n0+++sBBBBBBS nnniSol -bbbb[@]l_ N0:s:+++BBa[S---Sobbbo0+:s:++BBa[S---Sobbbo:S+S:#]#]:l: Nl-s [NBBBn-]l | *i_ 0 0 p_ 1 00010000
+Npp N-:s:[npN0+#] N-#@
+nnns nnnnS[SnS-]S :S [S++#@---S#] +[S--#@+++S#]- S: +++[---N+++]---
+NNs nnn nnnS[SnS-]S :S [S++#@---S#] +[S--#@+++S#]- S: +++[---N+++]---
+NNs NNl ns Nx[0-#]+ [nnnnn nnn nnn :S [S++#@---S#] +[S--#@+++S#]- S: +++[---N+++]---NNNN#]
+nns N[S+S-]S-- [0-#]+ [nnnn nnn nnn n :S [S++#@---S#] +[S--#@+++S#]- S: +++[---N+++]---NNN#]
+NNN_]@ | _ 11000000 1 *00010000
+
+d1 d2 r1 r2 r3 c3 c2 c1 -1 0 i
+
+1000 0100 1100
+0010 1010 0110
+1110 0001 1001
+
+0/2, 1/1, 2/0
+0/0, 0/1, 1/0, 1/2, 2/1, 2/2
+
+//No win detection
+0o0- N0+DB+D Snxo-Sp o0Sp | 0x8 *11111111 i_
+0--- NNNNN0 N0+DB+ | 10111111 i_ 0 0 0 0 *10010000
+[ns-ol n0+++sDDDS nnniSol -dd[@]l_ N0:s:+++Da[S---Sodbo0+:s:++Da[S---Sodbo:S+S:#]#]:l: Nl-s [NDBn-]l | *i_ 0 0 p_ 1 00010000
+Npp N-:s:[npN0+#] N-#@_]@
+
+0o0-N0+BBB+BBSnxo-Spo0Sp0---NNNNN0N0+BBB+
+[ns-oln0+++sBBBBBBSnnniSol-bbbb[@]lN0:s:+++BBa[S---Sobbbo0+:s:++BBa[S---Sobbbo:S+S:#]#]:l:Nl-s[NBBBn-]l
+Np;pN-:s:[npN0+#]N-#@]@
+
+//Old no win detection
+0+BBB[S0NS-]0o0-N0+BBB+BBSnxo-Spo0Sp0---NNNNN0N0+BBB+
+[nn0+++sBBBBBBoSnnnis-bbbb[@]lN0:s:+++BBa[S---Sobbbo0+:s:++BBa[S---Sobbbo:S+S:#]#]:l:Nl-s[NBBBn-]l
+NppN-:s:[npN0+#]N-]@
