@@ -30,6 +30,7 @@ enc = {
 	"@": "11111",
 	"P": "10000",
 	"I": "10010",
+	"&": "11111",
 }
 
 for key, value in enc.items():
@@ -51,6 +52,7 @@ count = 0
 ring = 0
 scount = 0
 side = "L"
+program = 1
 print("Ring ", ring, "%d-%d"%(count,count+38))
 
 for o in code:
@@ -59,7 +61,19 @@ for o in code:
 		count += 1
 		scount += 1
 
-		if count % 39 == 9:
+		if o == "&":
+			print(count)
+
+			program += 1
+			count = 0
+			ring = 0
+			scount = 0
+			side = "L"
+
+			print("\n----------")
+			print("\nProgram", program)
+			print("Ring", ring, "%d-%d"%(count,count+38))
+		elif count % 39 == 9:
 			print()
 			side = "T"
 			scount = 0
@@ -80,7 +94,7 @@ for o in code:
 			ring += 1
 			scount = 0
 			print("Ring ", ring, "%d-%d"%(count,count+38))
-print()
+
 print(count)
 
 

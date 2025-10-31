@@ -58,13 +58,20 @@ def update_lines(screen, lines, value):
   output_all(screen)
 
 
-def output_debug(cells, cellptr, operations, swap):
+def output_debug(cells, cellptr, ram, operations, swap):
   for i in range(0, len(cells)):
     if i == cellptr:
       print("*", end="")
     output(cells[i], mode='d')
 
-  print("|", operations, end=" ")
+  print("|", end=" ")
+
+  for i in range(0, len(ram)):
+    if i == swap:
+      print("*", end="")
+    output(ram[i], mode='d')
+
+  print("|", end=" ")
   output(swap, mode="b")
 
 
@@ -74,6 +81,7 @@ def evaluate(code):
 
   init = 5
   cells = [init]
+  ram = [init]
   swap = init
   swap2 = init
   codeptr, cellptr = 0, 0
@@ -104,10 +112,10 @@ def evaluate(code):
       case "b":
         cells[cellptr] = (cells[cellptr] >> 1) & bitmask
 
-      case "D":
-        cells[cellptr] = (cells[cellptr] << 2) & bitmask
-      case "d":
-        cells[cellptr] = (cells[cellptr] >> 2) & bitmask
+      #case "D":
+      #  cells[cellptr] = (cells[cellptr] << 2) & bitmask
+      #case "d":
+      #  cells[cellptr] = (cells[cellptr] >> 2) & bitmask
 
       case "!":
         cells[cellptr] = cells[cellptr] ^ bitmask
@@ -145,15 +153,24 @@ def evaluate(code):
         else:
           cellptr -= 1
 
+      case "m":
+        ram[swap] = cells[cellptr]
+      case "M":
+        c = init
+        if swap in ram:
+          c = ram[swap]
+        ram[swap] = cells[cellptr]
+        cells[cellptr] = c
+
       case "p":
         update_lines(output_screen, output_line, cells[cellptr])
         #output_line += 1
         #output_line = (output_line >> 1) & bitmask
-      case "P":
-        x = cells[cellptr] & bitmask_3
-        y = (cells[cellptr] >> 3) & bitmask_3
-        v = (cells[cellptr] >> 6) & bitmask_3
-        output_screen[y][x] = v
+      #case "P":
+      #  x = cells[cellptr] & bitmask_3
+      #  y = (cells[cellptr] >> 3) & bitmask_3
+      #  v = (cells[cellptr] >> 6) & bitmask_3
+      #  output_screen[y][x] = v
 
       case "R":
         x = cells[cellptr] & bitmask_3
@@ -207,12 +224,12 @@ def evaluate(code):
 
       #debug
       case '|':
-        output_debug(cells, cellptr, operations, swap)
+        output_debug(cells, cellptr, ram, operations, swap)
 
         codeptr = bracemap['|'][codeptr]
         operations -= 1
       case '_':
-        output_debug(cells, cellptr, operations, swap)
+        output_debug(cells, cellptr, ram, operations, swap)
         operations -= 1
 
       case "@":
@@ -224,7 +241,7 @@ def evaluate(code):
       case _:
         operations -= 1
 
-    #output_debug(cells, cellptr, operations, swap)
+    #output_debug(cells, cellptr, ram, operations, swap)
     codeptr += 1
     operations += 1
 
